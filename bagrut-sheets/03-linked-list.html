@@ -272,7 +272,37 @@ p.SetNext(q);             <span class="c">// 2</span></pre>
     <p class="small">הלולאה רצה רק כש־<code>p</code> אינה <code>null</code>. במקרה השני בודקים קודם ש־<code>p.GetNext()</code> אינה <code>null</code> ורק אחר כך את הערך שלה. בשרשרת ריקה הלולאה אינה מתבצעת. כשכל החוליות נמחקות הפעולה מחזירה <code>null</code>.</p>
   </div>
   <div class="box">
-    <h3>הכנסה לשרשרת ממוינת בסדר עולה</h3>
+    <h3>אותה פעולה בעזרת שתי הפניות</h3>
+<pre>public static Node&lt;int&gt; RemoveAll(
+                    Node&lt;int&gt; lst, int x)
+{
+    Node&lt;int&gt; prev = null;
+    Node&lt;int&gt; p = lst;
+    while (p != null)
+    {
+        if (p.GetValue() == x)
+        {
+            if (prev == null)  <span class="c">// <span dir="rtl">מראש השרשרת</span></span>
+                lst = p.GetNext();
+            else               <span class="c">// <span dir="rtl">מהמשך השרשרת</span></span>
+                prev.SetNext(p.GetNext());
+        }
+        else
+            prev = p;
+        p = p.GetNext();
+    }
+    return lst;
+}</pre>
+    <p>כאן <code>p</code> היא החוליה שבודקים ו־<code>prev</code> היא החוליה שלפניה. <code>prev</code> היא תמיד החוליה האחרונה שנשארה בשרשרת. כל עוד לא נשארה אף חוליה, <code>prev</code> היא <code>null</code>. זה הסימן שהמחיקה היא מראש השרשרת.</p>
+    <p>אחרי מחיקה <code>prev</code> נשארת במקומה, כי החוליה שאחריה השתנתה. <code>p</code> מתקדמת בכל סיבוב ולכן הלולאה מסתיימת אחרי מעבר אחד על השרשרת.</p>
+    <p class="small">הלולאה רצה רק כש־<code>p</code> אינה <code>null</code> ולכן מותר לזמן את <code>p.GetValue()</code> ואת <code>p.GetNext()</code>. את <code>prev.SetNext</code> מזמנים רק אחרי שבדקו ש־<code>prev</code> אינה <code>null</code>.</p>
+  </div>
+</div>
+
+<div class="box">
+  <h3>הכנסה לשרשרת ממוינת בסדר עולה</h3>
+  <div class="grid2" style="margin-bottom:0">
+    <div>
 <pre>public static Node&lt;int&gt; InsertSorted(
                     Node&lt;int&gt; lst, int x)
 {
@@ -285,7 +315,10 @@ p.SetNext(q);             <span class="c">// 2</span></pre>
     p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
     return lst;
 }</pre>
-    <p>בודקים את הקוד על ארבעה מקרים: שרשרת ריקה, הכנסה לפני החוליה הראשונה, הכנסה באמצע והכנסה אחרי החוליה האחרונה. הלולאה עוצרת על החוליה האחרונה שערכה קטן מ־x.</p>
+    </div>
+    <div>
+      <p>בודקים את הקוד על ארבעה מקרים: שרשרת ריקה, הכנסה לפני החוליה הראשונה, הכנסה באמצע והכנסה אחרי החוליה האחרונה. הלולאה עוצרת על החוליה האחרונה שערכה קטן מ־x.</p>
+    </div>
   </div>
 </div>
 
@@ -470,7 +503,7 @@ while (a != null &amp;&amp; b != null)
   </div>
 </div>
 
-<h2>טעויות נפוצות</h2>
+<h2 style="break-before: page;">טעויות נפוצות</h2>
 
 <p>כל שורה כאן מתארת טעות שתלמידים עושים ולא הנחיה.</p>
 
