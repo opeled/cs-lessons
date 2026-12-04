@@ -208,7 +208,7 @@ p.SetNext(q);             <span class="c">// 2</span></pre>
       <path class="new" d="M24,34 C 40,4 125,2 147,29" marker-end="url(#mDn)"/>
     </svg>
 <pre>lst = lst.GetNext();</pre>
-      <p class="small">מותר לבצע רק כש־<code>lst</code> אינה <code>null</code>. בתוך פעולה מחזירים את <code>lst</code> החדשה (ראו את התיבה שמתחת).</p>
+      <p class="small">מותר לבצע רק כש־<code>lst</code> אינה <code>null</code>. בתוך פעולה מחזירים את <code>lst</code> החדשה (ראו את התיבה "מתי החוליה הראשונה מתחלפת").</p>
     </div>
     <div>
       <p><strong>מחיקת חוליה באמצע או בסוף.</strong> משנים את ההפניה של החוליה שלפני החוליה שנמחקת, כך שתפנה לחוליה שאחריה. ההפניה <code>lst</code> אינה משתנה.</p>
@@ -231,6 +231,34 @@ p.SetNext(q);             <span class="c">// 2</span></pre>
     </svg>
 <pre>p.SetNext(p.GetNext().GetNext());</pre>
       <p class="small"><code>p</code> היא החוליה שלפני החוליה שנמחקת. כשנמחקת החוליה האחרונה, <code>p.GetNext().GetNext()</code> היא <code>null</code> ולכן <code>p</code> הופכת לחוליה האחרונה.</p>
+    </div>
+  </div>
+</div>
+
+<div class="box key">
+  <h3>הכנסה בתחילת השרשרת והכנסה בסוף השרשרת</h3>
+  <p>גם בהכנסה בודקים קודם אם החוליה הראשונה מתחלפת.</p>
+  <div class="grid2" style="margin-bottom:0">
+    <div>
+      <p><strong>הכנסה בתחילת השרשרת.</strong> החוליה החדשה מפנה לחוליה שהייתה ראשונה. אחר כך <code>lst</code> מפנה לחוליה החדשה.</p>
+<pre>Node&lt;int&gt; q = new Node&lt;int&gt;(x);
+q.SetNext(lst);
+lst = q;</pre>
+      <p class="small">אפשר לכתוב גם בשורה אחת: <code>lst = new Node&lt;int&gt;(x, lst);</code> הקוד נכון גם כשהשרשרת ריקה, כי אז החוליה החדשה מפנה ל־<code>null</code>. החוליה הראשונה מתחלפת תמיד וזמן הריצה הוא <span class="big-o">O(1)</span>.</p>
+    </div>
+    <div>
+      <p><strong>הכנסה בסוף השרשרת.</strong> מתקדמים עד החוליה האחרונה ומחברים אחריה את החוליה החדשה.</p>
+<pre>Node&lt;int&gt; q = new Node&lt;int&gt;(x);
+if (lst == null)
+    lst = q;
+else
+{
+    Node&lt;int&gt; p = lst;
+    while (p.GetNext() != null)
+        p = p.GetNext();
+    p.SetNext(q);
+}</pre>
+      <p class="small">הלולאה עוצרת על החוליה האחרונה, כי היא בודקת את <code>p.GetNext()</code> ולא את <code>p</code>. בשרשרת ריקה אין חוליה אחרונה ולכן החוליה החדשה היא הראשונה. זמן הריצה הוא <span class="big-o">O(n)</span>.</p>
     </div>
   </div>
 </div>
